@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ExiledToolkit.Kit;
 using UnityEngine;
 
 namespace LootAllPreDisaster.Adapters;
@@ -16,6 +17,7 @@ public sealed class LootTicker : MonoBehaviour
     internal static readonly List<Action<float>> Checks = new();
     internal static Action<string> Log = _ => { };
     private static readonly HashSet<string> ReportedFailures = new();
+    private static readonly double StartedAt = Clock.Now;
 
     public LootTicker(IntPtr pointer) : base(pointer)
     {
@@ -23,7 +25,7 @@ public sealed class LootTicker : MonoBehaviour
 
     private void Update()
     {
-        var now = Time.realtimeSinceStartup;
+        var now = (float)(Clock.Now - StartedAt);
 
         foreach (var check in Checks)
         {

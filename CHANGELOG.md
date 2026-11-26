@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- The mod does less work each frame while no bag window from a run is waiting to close.
+- Made for Survival Log 1.1.21671.
+
 ## 0.2.2
 
 - Clearer wording in the settings and in the messages on screen.

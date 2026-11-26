@@ -18,6 +18,9 @@ public sealed class BagWindowWatch
     private IReadOnlyList<long>? _bagOwners;
     private float _openedAt;
 
+    /// <summary>True while a window opened during a run may still need closing.</summary>
+    public bool IsWatching => _bagOwners != null;
+
     /// <summary>A window opened listing these bags: the player's own and the container's.</summary>
     public void Opened(IReadOnlyList<long> bagOwners, float now)
     {

@@ -33,6 +33,23 @@ public class BagWindowWatchTests
     }
 
     [Fact]
+    public void The_watch_is_only_busy_between_a_window_opening_and_its_close()
+    {
+        // The controller skips the check on every frame the watch is idle.
+        var watch = new BagWindowWatch();
+
+        Assert.False(watch.IsWatching);
+
+        watch.Opened(new[] { Player, Container }, 10f);
+
+        Assert.True(watch.IsWatching);
+
+        watch.ShouldClose(Shown, Taken, NotDue, 10.5f);
+
+        Assert.False(watch.IsWatching);
+    }
+
+    [Fact]
     public void A_window_is_closed_once_only()
     {
         var watch = new BagWindowWatch();

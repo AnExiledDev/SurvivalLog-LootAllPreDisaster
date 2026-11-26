@@ -152,8 +152,11 @@ internal sealed class LootController
         return true;
     }
 
+    /// <summary>Runs every frame, so nothing is built for the check unless a window is being watched.</summary>
     private void CloseEmptiedWindow(float now)
     {
+        if (!_window.IsWatching) return;
+
         var run = Run;
 
         if (_window.ShouldClose(_store.IsBagScreenOpen, run.WasTakenFrom, containerId => run.DueForTake(_store.IsSearched).Contains(containerId), now)) CloseBagScreen();
