@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Made for Survival Log 1.2.24311.
+- When a store has two of the same thing with a daily reward, a run now uses the reward only as many times as the game allows. Since 1.2 the game counts it once for both.
+
 ## 0.2.3
 
 - The mod does less work each frame while no bag window from a run is waiting to close.

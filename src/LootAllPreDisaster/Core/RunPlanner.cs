@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -39,8 +40,9 @@ public static class RunPlanner
         var queue = new List<QueuedAction>();
         var searches = new List<long>();
         var rewards = 0;
+        var usesLeft = new Dictionary<int, int>();
 
-        foreach (var visit in WalkingOrder(visits, from))
+        foreach (var visit in WalkingOrder(visits, from, funcs => funcs.Where(func => TakeUse(func, usesLeft)).ToList()))
         {
             var furniture = visit.Furniture;
 
@@ -69,8 +71,29 @@ public static class RunPlanner
     private static bool IsLeftover(StoreFurniture furniture) =>
         furniture.HasSearched && furniture.ItemCount > 0 && furniture.Funcs.Any(func => func is FurnitureFunc.Search);
 
-    /// <summary>Always to the nearest target not yet visited, starting where the character stands.</summary>
-    private static IEnumerable<Visit> WalkingOrder(List<Visit> visits, Spot from)
+    /// <summary>
+    /// The game keeps one count per day for each reward button, shared by every piece that has it, so two of the same
+    /// piece in a store share the uses left for the day. A search is always due.
+    /// </summary>
+    private static bool TakeUse(FurnitureFunc func, Dictionary<int, int> usesLeft)
+    {
+        if (func is not FurnitureFunc.Reward reward) return true;
+
+        var uses = usesLeft.TryGetValue(reward.FuncId, out var known) ? known : reward.DailyMax - reward.UsedToday;
+
+        if (uses <= 0) return false;
+
+        usesLeft[reward.FuncId] = uses - 1;
+
+        return true;
+    }
+
+    /// <summary>
+    /// Always to the nearest target not yet visited, starting where the character stands. A target left with nothing
+    /// to do once it is reached, because a nearer piece of the same kind used up the reward, is dropped, and the path
+    /// goes on from where it was.
+    /// </summary>
+    private static IEnumerable<Visit> WalkingOrder(List<Visit> visits, Spot from, Func<List<FurnitureFunc>, List<FurnitureFunc>> stillDue)
     {
         var left = visits.ToList();
         var at = from;
@@ -78,11 +101,15 @@ public static class RunPlanner
         while (left.Count > 0)
         {
             var next = left.OrderBy(visit => visit.Furniture.Position.DistanceSquaredTo(at)).First();
+            var funcs = stillDue(next.Funcs);
 
             left.Remove(next);
+
+            if (funcs.Count == 0) continue;
+
             at = next.Furniture.Position;
 
-            yield return next;
+            yield return next with { Funcs = funcs };
         }
     }
 

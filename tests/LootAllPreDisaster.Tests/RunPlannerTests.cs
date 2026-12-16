@@ -38,6 +38,38 @@ public class RunPlannerTests
     }
 
     [Fact]
+    public void Pieces_of_the_same_kind_share_one_daily_reward_so_only_the_nearest_gets_the_last_use()
+    {
+        // Since 1.2 the game keeps one daily count for a reward button, shared by every piece with it, and refuses it
+        // on the next piece once the count is used up.
+        var plan = RunPlanner.Plan(new[] { Arcade(1, usedToday: 0, dailyMax: 1, x: 5f), Arcade(2, usedToday: 0, dailyMax: 1, x: 1f) }, default, WalkAndOpen);
+
+        Assert.Equal(1, plan.Rewards);
+        Assert.Equal(new[] { new QueuedAction(Walk, 2), new QueuedAction(RewardAction, 2) }, plan.Queue);
+    }
+
+    [Fact]
+    public void A_shared_reward_with_uses_left_for_both_pieces_is_used_on_both()
+    {
+        var plan = RunPlanner.Plan(new[] { Arcade(1, usedToday: 0, dailyMax: 2), Arcade(2, usedToday: 0, dailyMax: 2) }, default, WalkAndOpen);
+
+        Assert.Equal(2, plan.Rewards);
+    }
+
+    [Fact]
+    public void A_piece_left_with_nothing_to_do_does_not_bend_the_path()
+    {
+        // After arcade 1 the nearest target is arcade 2, whose shared reward is gone. From arcade 1 container 4 is
+        // nearer than container 3; from arcade 2 it would be the other way round.
+        var store = new[] { Arcade(1, usedToday: 0, dailyMax: 1, x: 1f), Arcade(2, usedToday: 0, dailyMax: 1, x: -1.5f), Container(3, x: -3f), Container(4, x: 4f) };
+
+        var plan = RunPlanner.Plan(store, new Spot(0f, 0f, 0f), WalkAndOpen);
+
+        Assert.Equal(new long[] { 4, 3 }, plan.Searches);
+        Assert.DoesNotContain(plan.Queue, action => action.FurnitureId == 2);
+    }
+
+    [Fact]
     public void A_searched_container_with_items_left_is_emptied_even_when_it_also_has_a_reward_due()
     {
         var sofa = new StoreFurniture(1, Walk, new Spot(0f, 0f, 0f), true, 2, new FurnitureFunc[]
