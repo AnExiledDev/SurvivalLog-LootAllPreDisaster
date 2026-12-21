@@ -33,9 +33,22 @@ public static class Texts
         "Your bag is full. Unload at home, then click Loot this store again to carry on.",
         "背包满了。回家卸货后，再点一次「搜寻整家店」即可继续。");
 
-    public static Phrase Started(int containers, int rewards) => new(
-        $"Looting {containers} {Plural(containers, "container", "containers")} and {rewards} {Plural(rewards, "interaction", "interactions")}.",
-        $"正在搜寻 {containers} 个容器，进行 {rewards} 项互动。");
+    public static readonly Counted Containers = new(new("{0} container", "{0} 个容器"), new("{0} containers", "{0} 个容器"));
 
-    private static string Plural(int count, string one, string many) => count == 1 ? one : many;
+    public static readonly Counted Interactions = new(new("{0} interaction", "{0} 项互动"), new("{0} interactions", "{0} 项互动"));
+
+    public static readonly Phrase LootingBoth = new("Looting {0} and {1}.", "正在搜寻 {0}，进行 {1}。");
+
+    public static readonly Phrase LootingContainers = new("Looting {0}.", "正在搜寻 {0}。");
+
+    public static readonly Phrase StartingInteractions = new("Starting {0}.", "开始进行 {0}。");
+
+    /// <summary>The toast when a run starts. A run with nothing of one kind leaves that kind out.</summary>
+    public static string Started(bool isChinese, int containers, int rewards)
+    {
+        if (rewards == 0) return LootingContainers.Say(isChinese, Containers.Say(isChinese, containers));
+        if (containers == 0) return StartingInteractions.Say(isChinese, Interactions.Say(isChinese, rewards));
+
+        return LootingBoth.Say(isChinese, Containers.Say(isChinese, containers), Interactions.Say(isChinese, rewards));
+    }
 }

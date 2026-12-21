@@ -29,7 +29,7 @@ Pairs well with [Full Queue](https://www.nexusmods.com/survivallog/mods/32). Wit
 
 - Survival Log 1.2.24510. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
-- **Exiled's Toolkit** 0.19.0 or newer, which draws the Mods menu and the notices. Loot All Pre-Disaster does not load without it.
+- **Exiled's Toolkit** 0.38.0 or newer, which draws the Mods menu and the notices. Loot All Pre-Disaster does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
 ## Install
@@ -46,7 +46,7 @@ Delete `LootAllPreDisaster.dll` from the `BepInEx\plugins` folder. For a clean s
 
 Check `BepInEx\LogOutput.log` for `===== Loot All Pre-Disaster 0.2.3 started`. The same lines are in `BepInEx\loot-all-pre-disaster.log`, which survives restarts, along with one line per click and one per run end.
 
-If the Mods menu has no **Loot this store** entry, make sure Exiled's Toolkit 0.19.0 or newer is installed and that the disaster has not happened yet.
+If the Mods menu has no **Loot this store** entry, make sure Exiled's Toolkit 0.38.0 or newer is installed and that the disaster has not happened yet.
 
 ## Feedback and bug reports
 

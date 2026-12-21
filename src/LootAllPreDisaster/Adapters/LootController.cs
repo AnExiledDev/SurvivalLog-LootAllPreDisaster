@@ -113,7 +113,7 @@ internal sealed class LootController
             return;
         }
 
-        Toast(Texts.Started(plan.Searches.Count + plan.Leftovers.Count, plan.Rewards), ToastKind.Info);
+        Toast(Texts.Started(GameLanguage.IsChinese(), plan.Searches.Count + plan.Leftovers.Count, plan.Rewards), ToastKind.Info);
     }
 
     /// <summary>The run's own start goes through the same call as the player's orders, so it is marked as the run's.</summary>
@@ -174,6 +174,8 @@ internal sealed class LootController
         _log("run ended: " + why);
     }
 
-    private static void Toast(Phrase text, ToastKind kind) =>
-        Toasts.Show(new ToastRequest(Texts.Source.Pick(GameLanguage.IsChinese()), text.Pick(GameLanguage.IsChinese())) { Kind = kind });
+    private static void Toast(Phrase text, ToastKind kind) => Toast(text.Pick(GameLanguage.IsChinese()), kind);
+
+    private static void Toast(string text, ToastKind kind) =>
+        Toasts.Show(new ToastRequest(Texts.Source.Pick(GameLanguage.IsChinese()), text) { Kind = kind });
 }

@@ -15,6 +15,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\LootAllPreDisaster\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
   </ItemGroup>
 
   <ItemGroup>

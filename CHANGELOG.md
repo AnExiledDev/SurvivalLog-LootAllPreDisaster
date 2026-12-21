@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- The start message leaves out containers or interactions when there are none, so it no longer says "and 0 interactions".
+
 ## 0.2.4
 
 - Made for Survival Log 1.2.24510.

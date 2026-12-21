@@ -12,11 +12,11 @@ using LootAllPreDisaster.Core;
 namespace LootAllPreDisaster;
 
 [BepInPlugin(Guid, "Loot All Pre-Disaster", Version)]
-[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.19.0")]
+[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.38.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.lootallpredisaster";
-    private const string Version = "0.2.4";
+    private const string Version = "0.2.5";
 
     /// <summary>Lines add up over many sessions, so past 1 MB the file is moved aside and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;
