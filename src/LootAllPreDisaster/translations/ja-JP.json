@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "LootAllPreDisaster.Texts.Source": {
+      "en": "Loot All Pre-Disaster",
+      "zh": "灾变前全部搜寻",
+      "text": "Loot All Pre-Disaster"
+    },
+    "LootAllPreDisaster.Texts.MenuLabel": {
+      "en": "Loot this store",
+      "zh": "搜寻整家店",
+      "text": "この店を捜索"
+    },
+    "LootAllPreDisaster.Texts.MenuTitle": {
+      "en": "Search every container and use every daily reward in the store you're in",
+      "zh": "搜寻你所在商店的所有容器，并使用所有还有每日奖励的互动",
+      "text": "今いる店の入れ物をすべて捜索し、毎日の報酬をすべて受け取ります"
+    },
+    "LootAllPreDisaster.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入存档。",
+      "text": "先にゲームを読み込んでください。"
+    },
+    "LootAllPreDisaster.Texts.AfterDisaster": {
+      "en": "This only works before the disaster.",
+      "zh": "仅在灾变前可用。",
+      "text": "災害前にしか使えません。"
+    },
+    "LootAllPreDisaster.Texts.AtHome": {
+      "en": "You are at home. Go to a store first.",
+      "zh": "你在家里。请先前往商店。",
+      "text": "今は家にいます。先に店へ行ってください。"
+    },
+    "LootAllPreDisaster.Texts.NothingLeft": {
+      "en": "Nothing left to loot in this store today.",
+      "zh": "这家店今天没有可搜寻的东西了。",
+      "text": "今日、この店にはもう取れるものがありません。"
+    },
+    "LootAllPreDisaster.Texts.Failed": {
+      "en": "The run couldn't start. Check BepInEx\\loot-all-pre-disaster.log.",
+      "zh": "无法开始搜寻。请查看 BepInEx\\loot-all-pre-disaster.log。",
+      "text": "捜索を開始できませんでした。BepInEx\\loot-all-pre-disaster.logを確認してください。"
+    },
+    "LootAllPreDisaster.Texts.TrunkAndBagFull": {
+      "en": "Your trunk and bag are full. Unload at home, then click Loot this store again to carry on.",
+      "zh": "后备箱和背包都满了。回家卸货后，再点一次「搜寻整家店」即可继续。",
+      "text": "トランクとバッグがいっぱいです。家で荷物を降ろしてから、もう一度「この店を捜索」をクリックすると続きから再開します。"
+    },
+    "LootAllPreDisaster.Texts.BagFull": {
+      "en": "Your bag is full. Unload at home, then click Loot this store again to carry on.",
+      "zh": "背包满了。回家卸货后，再点一次「搜寻整家店」即可继续。",
+      "text": "バッグがいっぱいです。家で荷物を降ろしてから、もう一度「この店を捜索」をクリックすると続きから再開します。"
+    },
+    "LootAllPreDisaster.Texts.Containers.One": {
+      "en": "{0} container",
+      "zh": "{0} 个容器",
+      "text": "入れ物{0}個"
+    },
+    "LootAllPreDisaster.Texts.Containers.Many": {
+      "en": "{0} containers",
+      "zh": "{0} 个容器",
+      "text": "入れ物{0}個",
+      "counts": {
+        "other": "入れ物{0}個"
+      }
+    },
+    "LootAllPreDisaster.Texts.Interactions.One": {
+      "en": "{0} interaction",
+      "zh": "{0} 项互动",
+      "text": "インタラクト{0}件"
+    },
+    "LootAllPreDisaster.Texts.Interactions.Many": {
+      "en": "{0} interactions",
+      "zh": "{0} 项互动",
+      "text": "インタラクト{0}件",
+      "counts": {
+        "other": "インタラクト{0}件"
+      }
+    },
+    "LootAllPreDisaster.Texts.LootingBoth": {
+      "en": "Looting {0} and {1}.",
+      "zh": "正在搜寻 {0}，进行 {1}。",
+      "text": "捜索中：{0}、{1}。"
+    },
+    "LootAllPreDisaster.Texts.LootingContainers": {
+      "en": "Looting {0}.",
+      "zh": "正在搜寻 {0}。",
+      "text": "捜索中：{0}。"
+    },
+    "LootAllPreDisaster.Texts.StartingInteractions": {
+      "en": "Starting {0}.",
+      "zh": "开始进行 {0}。",
+      "text": "開始：{0}。"
+    },
+    "LootAllPreDisaster.about.Name": {
+      "en": "Loot All Pre-Disaster",
+      "zh": "灾变前全部搜寻",
+      "text": "Loot All Pre-Disaster"
+    },
+    "LootAllPreDisaster.about.Description": {
+      "en": "Before the disaster, one click in the inventory's Mods menu searches every container and uses every daily reward in the store you're in.",
+      "zh": "灾变前，在背包「模组」菜单中点一下，就能搜寻你所在商店的所有容器，并使用所有还有每日奖励的互动。",
+      "text": "災害前に、インベントリの「MOD」メニューから1クリックで、今いる店の入れ物をすべて捜索し、毎日の報酬をすべて受け取ります。"
+    },
+    "LootAllPreDisaster.config.Loot.Mode": {
+      "en": "What happens when you click Loot this store. 1: you walk to each container and interaction, and each container's bag window opens so you can take what you want. 2: you walk to each one and take everything with no window. Items go into your trunk first if you have a car or shopping cart, then into your bag. 3: you take everything with no window and without walking. Each action still takes its normal time.",
+      "zh": "点击「搜寻整家店」后怎么搜。1：走到每个容器和互动处，每个容器都会打开背包窗口，你自己拿想要的东西。2：走到每一处，不打开窗口，直接拿走全部物品。有汽车或购物车时先放进后备箱，再放进背包。3：不打开窗口，也不走动，直接拿走全部物品。每个动作仍然花正常的时间。",
+      "text": "「この店を捜索」をクリックしたときの動作です。1：入れ物やインタラクトの場所まで1つずつ歩き、入れ物ごとにバッグ画面が開くので、欲しいものを選んで取れます。2：1つずつ歩いて回り、画面を開かずにすべて取ります。車かショッピングカートがあれば、アイテムは先にトランクへ、次にバッグへ入ります。3：画面を開かず、歩くこともなく、すべて取ります。どの行動にも通常どおりの時間がかかります。"
+    }
+  }
+}

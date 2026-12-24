@@ -19,7 +19,7 @@ Pairs well with [url=https://www.nexusmods.com/survivallog/mods/32]Full Queue[/u
 
 The mod adds nothing to your save. It only does the searches, interactions and item moves you could do by hand, so you can remove it at any time.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -32,7 +32,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 or newer, which draws the Mods menu and the notices. Loot All Pre-Disaster does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -78,7 +78,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-LootAllPr
 
 模组不会往存档里添加任何东西。它只做你自己也能手动完成的搜寻、互动和物品移动，所以随时可以移除。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -90,7 +90,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-LootAllPr
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.38.0 或更新版本，用于显示「模组」菜单和提示。没有它，Loot All Pre-Disaster 无法加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

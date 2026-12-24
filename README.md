@@ -19,6 +19,8 @@ Settings are in [CONFIG.md](CONFIG.md). With Mod Manager you can change them in 
 
 Pairs well with [Full Queue](https://www.nexusmods.com/survivallog/mods/32). Without it, the queue bar only shows the first 5 steps of a run, and with it you see every step. An order you give during a run still stops the run, with or without Full Queue.
 
+The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+
 ## Known issues and limits
 
 - Works only in a store before the disaster. If you click at home or after the disaster, a message tells you why nothing happened.
@@ -27,7 +29,7 @@ Pairs well with [Full Queue](https://www.nexusmods.com/survivallog/mods/32). Wit
 
 ## Requirements
 
-- Survival Log 1.2.24510. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - **Exiled's Toolkit** 0.38.0 or newer, which draws the Mods menu and the notices. Loot All Pre-Disaster does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

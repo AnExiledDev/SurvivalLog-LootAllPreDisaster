@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "LootAllPreDisaster.Texts.Source": {
+      "en": "Loot All Pre-Disaster",
+      "zh": "灾变前全部搜寻",
+      "text": "Loot All Pre-Disaster"
+    },
+    "LootAllPreDisaster.Texts.MenuLabel": {
+      "en": "Loot this store",
+      "zh": "搜寻整家店",
+      "text": "Fouiller ce magasin"
+    },
+    "LootAllPreDisaster.Texts.MenuTitle": {
+      "en": "Search every container and use every daily reward in the store you're in",
+      "zh": "搜寻你所在商店的所有容器，并使用所有还有每日奖励的互动",
+      "text": "Fouille tous les conteneurs et utilise toutes les récompenses quotidiennes du magasin où vous êtes"
+    },
+    "LootAllPreDisaster.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入存档。",
+      "text": "Chargez d'abord une partie."
+    },
+    "LootAllPreDisaster.Texts.AfterDisaster": {
+      "en": "This only works before the disaster.",
+      "zh": "仅在灾变前可用。",
+      "text": "Ne fonctionne qu'avant la catastrophe."
+    },
+    "LootAllPreDisaster.Texts.AtHome": {
+      "en": "You are at home. Go to a store first.",
+      "zh": "你在家里。请先前往商店。",
+      "text": "Vous êtes chez vous. Allez d'abord dans un magasin."
+    },
+    "LootAllPreDisaster.Texts.NothingLeft": {
+      "en": "Nothing left to loot in this store today.",
+      "zh": "这家店今天没有可搜寻的东西了。",
+      "text": "Il n'y a plus rien à prendre dans ce magasin aujourd'hui."
+    },
+    "LootAllPreDisaster.Texts.Failed": {
+      "en": "The run couldn't start. Check BepInEx\\loot-all-pre-disaster.log.",
+      "zh": "无法开始搜寻。请查看 BepInEx\\loot-all-pre-disaster.log。",
+      "text": "La fouille n'a pas pu commencer. Consultez BepInEx\\loot-all-pre-disaster.log."
+    },
+    "LootAllPreDisaster.Texts.TrunkAndBagFull": {
+      "en": "Your trunk and bag are full. Unload at home, then click Loot this store again to carry on.",
+      "zh": "后备箱和背包都满了。回家卸货后，再点一次「搜寻整家店」即可继续。",
+      "text": "Votre coffre et votre sac sont pleins. Déchargez-les chez vous, puis cliquez à nouveau sur « Fouiller ce magasin » pour continuer."
+    },
+    "LootAllPreDisaster.Texts.BagFull": {
+      "en": "Your bag is full. Unload at home, then click Loot this store again to carry on.",
+      "zh": "背包满了。回家卸货后，再点一次「搜寻整家店」即可继续。",
+      "text": "Votre sac est plein. Déchargez-le chez vous, puis cliquez à nouveau sur « Fouiller ce magasin » pour continuer."
+    },
+    "LootAllPreDisaster.Texts.Containers.One": {
+      "en": "{0} container",
+      "zh": "{0} 个容器",
+      "text": "{0} conteneur"
+    },
+    "LootAllPreDisaster.Texts.Containers.Many": {
+      "en": "{0} containers",
+      "zh": "{0} 个容器",
+      "text": "{0} conteneurs",
+      "counts": {
+        "one": "{0} conteneur",
+        "other": "{0} conteneurs"
+      }
+    },
+    "LootAllPreDisaster.Texts.Interactions.One": {
+      "en": "{0} interaction",
+      "zh": "{0} 项互动",
+      "text": "{0} interaction"
+    },
+    "LootAllPreDisaster.Texts.Interactions.Many": {
+      "en": "{0} interactions",
+      "zh": "{0} 项互动",
+      "text": "{0} interactions",
+      "counts": {
+        "one": "{0} interaction",
+        "other": "{0} interactions"
+      }
+    },
+    "LootAllPreDisaster.Texts.LootingBoth": {
+      "en": "Looting {0} and {1}.",
+      "zh": "正在搜寻 {0}，进行 {1}。",
+      "text": "Fouille en cours : {0} et {1}."
+    },
+    "LootAllPreDisaster.Texts.LootingContainers": {
+      "en": "Looting {0}.",
+      "zh": "正在搜寻 {0}。",
+      "text": "Fouille en cours : {0}."
+    },
+    "LootAllPreDisaster.Texts.StartingInteractions": {
+      "en": "Starting {0}.",
+      "zh": "开始进行 {0}。",
+      "text": "Début : {0}."
+    },
+    "LootAllPreDisaster.about.Name": {
+      "en": "Loot All Pre-Disaster",
+      "zh": "灾变前全部搜寻",
+      "text": "Loot All Pre-Disaster"
+    },
+    "LootAllPreDisaster.about.Description": {
+      "en": "Before the disaster, one click in the inventory's Mods menu searches every container and uses every daily reward in the store you're in.",
+      "zh": "灾变前，在背包「模组」菜单中点一下，就能搜寻你所在商店的所有容器，并使用所有还有每日奖励的互动。",
+      "text": "Avant la catastrophe, un clic dans le menu « Mods » de l'inventaire fouille tous les conteneurs et utilise toutes les récompenses quotidiennes du magasin où vous êtes."
+    },
+    "LootAllPreDisaster.config.Loot.Mode": {
+      "en": "What happens when you click Loot this store. 1: you walk to each container and interaction, and each container's bag window opens so you can take what you want. 2: you walk to each one and take everything with no window. Items go into your trunk first if you have a car or shopping cart, then into your bag. 3: you take everything with no window and without walking. Each action still takes its normal time.",
+      "zh": "点击「搜寻整家店」后怎么搜。1：走到每个容器和互动处，每个容器都会打开背包窗口，你自己拿想要的东西。2：走到每一处，不打开窗口，直接拿走全部物品。有汽车或购物车时先放进后备箱，再放进背包。3：不打开窗口，也不走动，直接拿走全部物品。每个动作仍然花正常的时间。",
+      "text": "Ce qui se passe quand vous cliquez sur « Fouiller ce magasin ». 1 : vous marchez jusqu'à chaque conteneur et chaque interaction, et la fenêtre du sac s'ouvre à chaque conteneur pour que vous preniez ce que vous voulez. 2 : vous marchez jusqu'à chacun et prenez tout, sans fenêtre. Les objets vont d'abord dans le coffre si vous avez une voiture ou un caddie, puis dans votre sac. 3 : vous prenez tout, sans fenêtre et sans marcher. Chaque action prend son temps habituel."
+    }
+  }
+}
