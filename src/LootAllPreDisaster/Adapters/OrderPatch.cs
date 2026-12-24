@@ -11,7 +11,8 @@ namespace LootAllPreDisaster.Adapters;
 /// reaches ActionCacheComponent.DoActionCache, which in the game's default mode clears the character's line before
 /// starting the new order, and in the queue mode (Full Queue switches it on before the disaster) adds the order to the
 /// end. For an order that ends the run, the hook puts the default mode on for that one call, so the game itself
-/// clears what is left of the run, then puts the mode back. Static because Harmony hooks are.
+/// clears what is left of the run, then puts the mode back. The hook sits on the overload that also says whether
+/// the order was put off: the one-argument overload only calls it, and using an item calls it directly. Static because Harmony hooks are.
 /// </summary>
 internal static class OrderPatch
 {
@@ -36,7 +37,7 @@ internal static class OrderPatch
             typeof(OrderPatch),
             typeof(ActionCacheComponent),
             nameof(ActionCacheComponent.DoActionCache),
-            new[] { typeof(ActionSourceType) },
+            new[] { typeof(ActionSourceType), typeof(bool).MakeByRefType() },
             prefix: nameof(BeforeOrder),
             postfix: nameof(AfterOrder),
             done: "orders hooked: an order from the player ends a run",
@@ -44,7 +45,7 @@ internal static class OrderPatch
     }
 
     /// <summary>Runs inside the game's call; an escaping exception would reach native code.</summary>
-    private static void BeforeOrder(ActionCacheComponent __instance, ActionSourceType sourceType, ref bool __state)
+    private static void BeforeOrder(ActionCacheComponent __instance, ActionSourceType __0, ref bool __state)
     {
         __state = false;
 
@@ -52,7 +53,7 @@ internal static class OrderPatch
         {
             if (__instance == null) return;
 
-            var order = new NewOrder(__instance.ownerInstanceId, sourceType == ActionSourceType.ManualCreate);
+            var order = new NewOrder(__instance.ownerInstanceId, __0 == ActionSourceType.ManualCreate);
 
             if (!Interruption.EndsRun(order, Run.IsActive, RoleId, IsRunStarting)) return;
 

@@ -29,7 +29,7 @@ The mod's text follows the game's language: English, Chinese, Korean, Japanese, 
 
 ## Requirements
 
-- Survival Log 1.2.24806. A game update can break it until the mod is updated.
+- Survival Log 1.2.25264. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - **Exiled's Toolkit** 0.38.0 or newer, which draws the Mods menu and the notices. Loot All Pre-Disaster does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

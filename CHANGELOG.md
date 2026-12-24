@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7
+
+- Made for Survival Log 1.2.25264.
+- Fixed: using an item from its details during a run now ends the run, like any other order you give.
+
 ## 0.2.6
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
