@@ -44,7 +44,7 @@ public class LootRunTests
     {
         var run = new LootRun(Plan(new long[] { 1 }), Take);
 
-        Assert.Equal(TakeOutcome.Emptied, run.Took(1, 0));
+        Assert.Equal(TakeOutcome.Emptied, run.Took(1, new TakeCount(2, 0)));
         Assert.Empty(run.DueForTake(_ => true));
         Assert.True(run.IsActive);
     }
@@ -54,7 +54,7 @@ public class LootRunTests
     {
         var run = new LootRun(Plan(new long[] { 1, 2 }), Take);
 
-        run.Took(1, 0);
+        run.Took(1, new TakeCount(2, 0));
         run.End();
 
         Assert.True(run.WasTakenFrom(1));
@@ -66,7 +66,7 @@ public class LootRunTests
     {
         var run = new LootRun(Plan(new long[] { 1, 2 }), Take);
 
-        Assert.Equal(TakeOutcome.StorageFull, run.Took(1, 3));
+        Assert.Equal(TakeOutcome.StorageFull, run.Took(1, new TakeCount(1, 3)));
         Assert.False(run.IsActive);
         Assert.Empty(run.DueForTake(_ => true));
     }
@@ -107,7 +107,7 @@ public class LootRunTests
         Assert.False(run.IsOver(_ => false, _ => false, 10f));
         Assert.Equal(new long[] { 1 }, run.DueForTake(_ => true));
         Assert.False(run.IsOver(_ => false, _ => true, 10.5f));
-        run.Took(1, 0);
+        run.Took(1, new TakeCount(2, 0));
         Assert.False(run.IsOver(_ => false, _ => true, 11f));
         Assert.True(run.IsOver(_ => false, _ => true, 11f + LootRun.SettleSeconds));
     }
@@ -130,5 +130,63 @@ public class LootRunTests
 
         Assert.True(run.IsOver(id => id == 1, _ => true, 0f));
         Assert.False(LootRun.None.IsActive);
+    }
+
+    // The report this guards: the start toast counted the containers, then nothing was searched and the run ended
+    // without a word.
+    [Fact]
+    public void A_run_whose_searches_all_never_started_says_nothing_was_searched()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2, 3 }), Open);
+
+        Assert.Equal(new RunEnding.NothingSearched(), run.Ending(_ => false));
+        Assert.Equal(new long[] { 1, 2, 3 }, run.NotSearched(_ => false));
+    }
+
+    [Fact]
+    public void A_run_where_only_some_searches_ran_says_how_many()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2, 3 }), Open);
+
+        Assert.Equal(new RunEnding.SomeNotSearched(2, 3), run.Ending(id => id != 3));
+        Assert.Equal(new long[] { 3 }, run.NotSearched(id => id != 3));
+    }
+
+    [Fact]
+    public void A_run_that_emptied_only_empty_containers_says_there_was_nothing_to_take()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Take);
+
+        run.Took(1, new TakeCount(0, 0));
+        run.Took(2, new TakeCount(0, 0));
+
+        Assert.Equal(new RunEnding.NothingTaken(), run.Ending(_ => true));
+    }
+
+    [Fact]
+    public void A_run_that_took_something_ends_quietly()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Take);
+
+        run.Took(1, new TakeCount(0, 0));
+        run.Took(2, new TakeCount(3, 0));
+
+        Assert.Equal(new RunEnding.Looted(), run.Ending(_ => true));
+    }
+
+    [Fact]
+    public void Mode_one_ends_quietly_once_every_container_is_open_since_the_player_takes_the_items()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Open);
+
+        Assert.Equal(new RunEnding.Looted(), run.Ending(_ => true));
+    }
+
+    [Fact]
+    public void A_run_with_only_interactions_ends_quietly()
+    {
+        var run = new LootRun(new RunPlan(new[] { new QueuedAction(500, 7) }, Array.Empty<long>(), 1, Array.Empty<long>()), Take);
+
+        Assert.Equal(new RunEnding.Looted(), run.Ending(_ => false));
     }
 }

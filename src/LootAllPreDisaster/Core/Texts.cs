@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using ExiledToolkit.Kit;
 
 namespace LootAllPreDisaster.Core;
@@ -33,6 +35,18 @@ public static class Texts
         "Your bag is full. Unload at home, then click Loot this store again to carry on.",
         "背包满了。回家卸货后，再点一次「搜寻整家店」即可继续。");
 
+    public static readonly Phrase NothingSearched = new(
+        "No container was searched. Each search was stopped before it started. Try searching one container yourself to see why.",
+        "一个容器都没有搜寻。每次搜寻都在开始前被停下了。你可以自己搜寻一个容器，看看是什么原因。");
+
+    public static readonly Phrase SomeNotSearched = new(
+        "Searched {0} of {1} containers. The rest were stopped before they started.",
+        "搜寻了 {1} 个容器中的 {0} 个。其余的在开始前被停下了。");
+
+    public static readonly Phrase NothingTaken = new(
+        "The containers were empty, so there was nothing to take.",
+        "这些容器都是空的，没有东西可拿。");
+
     public static readonly Counted Containers = new(new("{0} container", "{0} 个容器"), new("{0} containers", "{0} 个容器"));
 
     public static readonly Counted Interactions = new(new("{0} interaction", "{0} 项互动"), new("{0} interactions", "{0} 项互动"));
@@ -51,4 +65,14 @@ public static class Texts
 
         return LootingBoth.Say(isChinese, Containers.Say(isChinese, containers), Interactions.Say(isChinese, rewards));
     }
+
+    /// <summary>The toast when a run ends, or null when it went fine and the bag shows what it got.</summary>
+    public static string? Ended(bool isChinese, RunEnding ending) => ending switch
+    {
+        RunEnding.Looted => null,
+        RunEnding.NothingSearched => NothingSearched.Pick(isChinese),
+        RunEnding.SomeNotSearched some => SomeNotSearched.Say(isChinese, some.Searched.ToString("#,0", CultureInfo.InvariantCulture), some.Planned.ToString("#,0", CultureInfo.InvariantCulture)),
+        RunEnding.NothingTaken => NothingTaken.Pick(isChinese),
+        _ => throw new ArgumentOutOfRangeException(nameof(ending), ending, "unknown run ending"),
+    };
 }

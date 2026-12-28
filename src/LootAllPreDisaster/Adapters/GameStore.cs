@@ -189,29 +189,36 @@ internal sealed class GameStore
     /// <summary>
     /// Empties a container with the move the game's Take All button ends in: into the trunk first when the player has
     /// one, then into the bag. Each move takes what fits, and the game's lock and weight checks apply. Answers how
-    /// many stacks are left in the container; one that cannot be read counts as left behind, which stops the run.
+    /// many stacks were taken and how many are left; a container that cannot be read counts as one stack left behind,
+    /// which stops the run.
     /// </summary>
-    public int Take(long containerId)
+    public TakeCount Take(long containerId)
     {
+        var cannotRead = new TakeCount(0, 1);
+
         try
         {
             var world = GameSingleton.Existing<BattleLogicWorld>();
             var items = world?._ItemManager;
             var role = world?._AgentManager?.GetLeadingRole();
 
-            if (items == null || role == null) return 1;
+            if (items == null || role == null) return cannotRead;
+
+            var before = StacksIn(items, containerId);
 
             if (HasTrunk()) items.OnMoveBag(containerId, VehicleConfig.TrunkOwnerId);
 
             if (StacksIn(items, containerId) > 0) items.OnMoveBag(containerId, role.InstanceId);
 
-            return StacksIn(items, containerId);
+            var left = StacksIn(items, containerId);
+
+            return new TakeCount(before - left, left);
         }
         catch (Exception ex)
         {
             ReportOnce("take", ex);
 
-            return 1;
+            return cannotRead;
         }
     }
 

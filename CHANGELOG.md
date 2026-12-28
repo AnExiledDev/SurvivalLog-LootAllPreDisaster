@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8
+
+- Made for Survival Log 1.2.25264.
+- Fixed: a run that searched nothing, or found every container empty, ended without a word. A message now says what happened.
+
 ## 0.2.7
 
 - Made for Survival Log 1.2.25264.

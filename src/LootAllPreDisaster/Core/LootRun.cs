@@ -13,6 +13,25 @@ public enum TakeOutcome
     StorageFull,
 }
 
+/// <summary>How many stacks a take moved out of a container, and how many stayed in it.</summary>
+public readonly record struct TakeCount(int Taken, int Left);
+
+/// <summary>How a run that went to the end turned out, so a run that looted nothing says why.</summary>
+public abstract record RunEnding
+{
+    /// <summary>Every search ran, and in the modes that take, something was taken. Nothing to add.</summary>
+    public sealed record Looted : RunEnding;
+
+    /// <summary>The run lined up searches and none of them happened.</summary>
+    public sealed record NothingSearched : RunEnding;
+
+    /// <summary>Some of the run's searches happened and the rest never started.</summary>
+    public sealed record SomeNotSearched(int Searched, int Planned) : RunEnding;
+
+    /// <summary>Every container the run took from was empty.</summary>
+    public sealed record NothingTaken : RunEnding;
+}
+
 /// <summary>
 /// The run a press started, until it ends: which furniture it lined up and which containers it still has to empty. A
 /// container is emptied once its search has opened it; one that does not fit stops the run.
@@ -31,12 +50,15 @@ public sealed class LootRun
     private readonly HashSet<long> _targets;
     private readonly List<long> _toTake;
     private readonly HashSet<long> _takenFrom = new();
+    private readonly IReadOnlyList<long> _searches;
+    private int _stacksTaken;
     private float? _idleSince;
 
     public LootRun(RunPlan plan, LootSettings settings)
     {
         _targets = plan.Queue.Select(action => action.FurnitureId).ToHashSet();
         _toTake = settings.TakesContents ? plan.Leftovers.Concat(plan.Searches).Distinct().ToList() : new List<long>();
+        _searches = plan.Searches.Distinct().ToList();
         IsActive = true;
     }
 
@@ -44,6 +66,7 @@ public sealed class LootRun
     {
         _targets = new HashSet<long>();
         _toTake = new List<long>();
+        _searches = Array.Empty<long>();
     }
 
     public bool IsActive { get; private set; }
@@ -55,17 +78,39 @@ public sealed class LootRun
     /// <summary>Kept after the run ends, so a bag window that shows late for a container it took from still closes.</summary>
     public bool WasTakenFrom(long containerId) => _takenFrom.Contains(containerId);
 
-    public TakeOutcome Took(long containerId, int itemsLeft)
+    public TakeOutcome Took(long containerId, TakeCount count)
     {
         _toTake.Remove(containerId);
         _takenFrom.Add(containerId);
+        _stacksTaken += Math.Max(0, count.Taken);
 
-        if (itemsLeft <= 0) return TakeOutcome.Emptied;
+        if (count.Left <= 0) return TakeOutcome.Emptied;
 
         End();
 
         return TakeOutcome.StorageFull;
     }
+
+    /// <summary>The run's searches that never opened their container, for the log.</summary>
+    public IReadOnlyList<long> NotSearched(Func<long, bool> isSearched) => _searches.Where(id => !isSearched(id)).ToList();
+
+    /// <summary>
+    /// How a run that went to the end turned out. A search the game turned down, or one taken off the character's line
+    /// some other way, never opens its container. The game does not always say why, so the run says it instead.
+    /// </summary>
+    public RunEnding Ending(Func<long, bool> isSearched)
+    {
+        var searched = _searches.Count - NotSearched(isSearched).Count;
+
+        if (_searches.Count > 0 && searched == 0) return new RunEnding.NothingSearched();
+        if (searched < _searches.Count) return new RunEnding.SomeNotSearched(searched, _searches.Count);
+        if (_takenFrom.Count > 0 && _stacksTaken == 0) return new RunEnding.NothingTaken();
+
+        return new RunEnding.Looted();
+    }
+
+    /// <summary>How many stacks the run moved into the trunk and bag, for the log.</summary>
+    public int StacksTaken => _stacksTaken;
 
     /// <summary>
     /// Over once the character has had none of the run's targets lined up, and nothing opened waiting to be emptied,

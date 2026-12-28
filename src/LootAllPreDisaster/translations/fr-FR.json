@@ -55,6 +55,21 @@
       "zh": "背包满了。回家卸货后，再点一次「搜寻整家店」即可继续。",
       "text": "Votre sac est plein. Déchargez-le chez vous, puis cliquez à nouveau sur « Fouiller ce magasin » pour continuer."
     },
+    "LootAllPreDisaster.Texts.NothingSearched": {
+      "en": "No container was searched. Each search was stopped before it started. Try searching one container yourself to see why.",
+      "zh": "一个容器都没有搜寻。每次搜寻都在开始前被停下了。你可以自己搜寻一个容器，看看是什么原因。",
+      "text": "Aucun conteneur n'a été fouillé. Chaque fouille a été arrêtée avant de commencer. Fouillez un conteneur vous-même pour voir pourquoi."
+    },
+    "LootAllPreDisaster.Texts.SomeNotSearched": {
+      "en": "Searched {0} of {1} containers. The rest were stopped before they started.",
+      "zh": "搜寻了 {1} 个容器中的 {0} 个。其余的在开始前被停下了。",
+      "text": "Conteneurs fouillés : {0} sur {1}. Les autres ont été arrêtés avant de commencer."
+    },
+    "LootAllPreDisaster.Texts.NothingTaken": {
+      "en": "The containers were empty, so there was nothing to take.",
+      "zh": "这些容器都是空的，没有东西可拿。",
+      "text": "Les conteneurs étaient vides, il n'y avait donc rien à prendre."
+    },
     "LootAllPreDisaster.Texts.Containers.One": {
       "en": "{0} container",
       "zh": "{0} 个容器",

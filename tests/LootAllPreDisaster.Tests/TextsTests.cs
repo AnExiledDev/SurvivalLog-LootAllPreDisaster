@@ -34,4 +34,18 @@ public class TextsTests
     {
         Assert.Equal(says, Texts.Started(isChinese: true, containers, rewards));
     }
+
+    [Fact]
+    public void A_run_that_looted_nothing_never_ends_silently()
+    {
+        Assert.Equal(Texts.NothingSearched.En, Texts.Ended(isChinese: false, new RunEnding.NothingSearched()));
+        Assert.Equal(Texts.NothingTaken.En, Texts.Ended(isChinese: false, new RunEnding.NothingTaken()));
+        Assert.Equal("Searched 2 of 10 containers. The rest were stopped before they started.", Texts.Ended(isChinese: false, new RunEnding.SomeNotSearched(2, 10)));
+    }
+
+    [Fact]
+    public void A_run_that_went_fine_shows_no_end_toast()
+    {
+        Assert.Null(Texts.Ended(isChinese: false, new RunEnding.Looted()));
+    }
 }

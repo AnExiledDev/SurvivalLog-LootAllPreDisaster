@@ -92,7 +92,19 @@ internal sealed class LootController
 
         if (!TakeDue()) return;
 
-        if (Run.IsOver(_store.IsTargetQueued, _store.IsSearched, now)) EndRun("done");
+        if (Run.IsOver(_store.IsTargetQueued, _store.IsSearched, now)) Finish();
+    }
+
+    /// <summary>A run that looted nothing, or skipped containers, says so; one that went fine ends quietly.</summary>
+    private void Finish()
+    {
+        var run = Run;
+        var notSearched = run.NotSearched(_store.IsSearched);
+        var ending = run.Ending(_store.IsSearched);
+
+        EndRun($"done; {run.StacksTaken} stacks taken; not searched: {(notSearched.Count == 0 ? "none" : string.Join(",", notSearched))}");
+
+        if (Texts.Ended(GameLanguage.IsChinese(), ending) is { } message) Toast(message, ToastKind.Warning);
     }
 
     private void Begin(RunPlan plan, LootSettings settings)
@@ -136,14 +148,14 @@ internal sealed class LootController
     {
         foreach (var containerId in Run.DueForTake(_store.IsSearched))
         {
-            var itemsLeft = _store.Take(containerId);
+            var count = _store.Take(containerId);
 
             if (!BagWindowPatch.IsHooked) _store.CloseBagScreen();
 
-            if (Run.Took(containerId, itemsLeft) == TakeOutcome.Emptied) continue;
+            if (Run.Took(containerId, count) == TakeOutcome.Emptied) continue;
 
             _store.Stop();
-            _log($"container {containerId} kept {itemsLeft} stacks: storage full, run stopped");
+            _log($"container {containerId} kept {count.Left} stacks: storage full, run stopped");
             Toast(_store.HasTrunk() ? Texts.TrunkAndBagFull : Texts.BagFull, ToastKind.Warning);
 
             return false;
