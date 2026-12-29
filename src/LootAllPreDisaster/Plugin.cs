@@ -16,7 +16,7 @@ namespace LootAllPreDisaster;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.lootallpredisaster";
-    private const string Version = "0.2.8";
+    private const string Version = "0.2.9";
 
     /// <summary>Lines add up over many sessions, so past 1 MB the file is moved aside and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;
@@ -41,6 +41,7 @@ public sealed class Plugin : BasePlugin
         var hooks = new PatchKit(new Harmony(Guid), log.Write);
 
         OrderPatch.Apply(hooks, log.Write);
+        ReachPatch.Apply(hooks, log.Write);
         BagWindowPatch.Apply(hooks);
         BagWindowPatch.Opened = controller.OnBagWindowOpened;
         ModsMenu.Add(new ModsMenuEntry("lootallpredisaster.loot", Texts.MenuLabel.En, controller.OnClick)

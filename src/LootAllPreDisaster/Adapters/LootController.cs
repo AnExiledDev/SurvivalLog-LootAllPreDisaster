@@ -92,6 +92,8 @@ internal sealed class LootController
 
         if (!TakeDue()) return;
 
+        if (!StartRest()) return;
+
         if (Run.IsOver(_store.IsTargetQueued, _store.IsSearched, now)) Finish();
     }
 
@@ -126,6 +128,29 @@ internal sealed class LootController
         }
 
         Toast(Texts.Started(GameLanguage.IsChinese(), plan.Searches.Count + plan.Leftovers.Count, plan.Rewards), ToastKind.Info);
+    }
+
+    /// <summary>
+    /// Lines up what the game dropped when the character could not reach something. False when that failed, which ends
+    /// the run.
+    /// </summary>
+    private bool StartRest()
+    {
+        var rest = Run.TakeRestart();
+
+        if (rest.Count == 0) return true;
+
+        if (StartActions(rest))
+        {
+            _log($"carried on with the {rest.Count} actions left");
+
+            return true;
+        }
+
+        EndRun("the rest of the actions could not be lined up");
+        Toast(Texts.Failed, ToastKind.Error);
+
+        return false;
     }
 
     /// <summary>The run's own start goes through the same call as the player's orders, so it is marked as the run's.</summary>

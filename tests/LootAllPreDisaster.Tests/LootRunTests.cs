@@ -121,6 +121,61 @@ public class LootRunTests
         Assert.True(run.IsOver(_ => false, _ => false, LootRun.SettleSeconds));
     }
 
+    // The game drops the whole line when one walk fails, so a blocked first container used to mean nothing was looted.
+    [Fact]
+    public void A_container_out_of_reach_is_skipped_and_the_rest_is_lined_up_again()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2, 3 }), Open);
+
+        Assert.True(run.CouldNotReach(1));
+        Assert.Equal(new long[] { 2, 2, 3, 3 }, run.TakeRestart().Select(action => action.FurnitureId));
+        Assert.Empty(run.TakeRestart());
+    }
+
+    [Fact]
+    public void What_came_before_the_container_out_of_reach_is_not_lined_up_again()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2, 3 }), Open);
+
+        run.CouldNotReach(2);
+
+        Assert.Equal(new long[] { 3, 3 }, run.TakeRestart().Select(action => action.FurnitureId));
+    }
+
+    [Fact]
+    public void A_store_where_nothing_can_be_reached_runs_out_of_things_to_line_up()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Open);
+
+        run.CouldNotReach(1);
+        Assert.Equal(2, run.TakeRestart().Count);
+        run.CouldNotReach(2);
+        Assert.Empty(run.TakeRestart());
+        Assert.False(run.CouldNotReach(1));
+        Assert.Empty(run.TakeRestart());
+    }
+
+    [Fact]
+    public void A_failed_walk_to_something_else_does_not_restart_the_run()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Open);
+
+        Assert.False(run.CouldNotReach(99));
+        Assert.Empty(run.TakeRestart());
+    }
+
+    [Fact]
+    public void An_order_from_the_player_after_a_failed_walk_still_ends_the_run()
+    {
+        var run = new LootRun(Plan(new long[] { 1, 2 }), Open);
+
+        run.CouldNotReach(1);
+        run.End();
+
+        Assert.Empty(run.TakeRestart());
+        Assert.False(run.CouldNotReach(2));
+    }
+
     [Fact]
     public void An_ended_run_is_over_at_once()
     {

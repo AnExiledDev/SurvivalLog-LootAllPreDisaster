@@ -51,11 +51,14 @@ public sealed class LootRun
     private readonly List<long> _toTake;
     private readonly HashSet<long> _takenFrom = new();
     private readonly IReadOnlyList<long> _searches;
+    private IReadOnlyList<QueuedAction> _queue;
+    private IReadOnlyList<QueuedAction> _toRestart = Array.Empty<QueuedAction>();
     private int _stacksTaken;
     private float? _idleSince;
 
     public LootRun(RunPlan plan, LootSettings settings)
     {
+        _queue = plan.Queue;
         _targets = plan.Queue.Select(action => action.FurnitureId).ToHashSet();
         _toTake = settings.TakesContents ? plan.Leftovers.Concat(plan.Searches).Distinct().ToList() : new List<long>();
         _searches = plan.Searches.Distinct().ToList();
@@ -64,12 +67,47 @@ public sealed class LootRun
 
     private LootRun()
     {
+        _queue = Array.Empty<QueuedAction>();
         _targets = new HashSet<long>();
         _toTake = new List<long>();
         _searches = Array.Empty<long>();
     }
 
     public bool IsActive { get; private set; }
+
+    /// <summary>
+    /// The character could not get to this furniture. The game then drops everything lined up with it, so what came
+    /// after it has to be lined up again. Answers whether the furniture is one the run went for.
+    /// </summary>
+    public bool CouldNotReach(long furnitureId)
+    {
+        if (!IsActive) return false;
+
+        var last = _queue.Select(action => action.FurnitureId).ToList().LastIndexOf(furnitureId);
+
+        if (last < 0) return false;
+
+        _toRestart = _queue.Skip(last + 1).ToList();
+
+        return true;
+    }
+
+    /// <summary>
+    /// The actions to line up again, handed out once. Each time leaves out the furniture that could not be reached and
+    /// all before it, so a store where nothing can be reached still comes to an end.
+    /// </summary>
+    public IReadOnlyList<QueuedAction> TakeRestart()
+    {
+        var restart = _toRestart;
+
+        _toRestart = Array.Empty<QueuedAction>();
+
+        if (!IsActive || restart.Count == 0) return Array.Empty<QueuedAction>();
+
+        _queue = restart;
+
+        return restart;
+    }
 
     /// <summary>The containers to empty now: those the run takes from that have been opened.</summary>
     public IReadOnlyList<long> DueForTake(Func<long, bool> isSearched) =>

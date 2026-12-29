@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9
+
+- Fixed: when your character couldn't get to one container, the whole run stopped there. If it was the first one, nothing was looted. The run now skips it and carries on with the rest.
+
 ## 0.2.8
 
 - Made for Survival Log 1.2.25264.
