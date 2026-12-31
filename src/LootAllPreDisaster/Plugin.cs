@@ -16,7 +16,7 @@ namespace LootAllPreDisaster;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.lootallpredisaster";
-    private const string Version = "0.2.9";
+    private const string Version = "0.2.10";
 
     /// <summary>Lines add up over many sessions, so past 1 MB the file is moved aside and started again.</summary>
     private const long MaxLogBytes = 1024 * 1024;

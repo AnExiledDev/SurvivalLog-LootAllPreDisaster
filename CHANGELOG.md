@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.2.9
 
 - Fixed: when your character couldn't get to one container, the whole run stopped there. If it was the first one, nothing was looted. The run now skips it and carries on with the rest.

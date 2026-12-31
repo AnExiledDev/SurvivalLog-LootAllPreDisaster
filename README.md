@@ -19,7 +19,7 @@ Settings are in [CONFIG.md](CONFIG.md). With Mod Manager you can change them in 
 
 Pairs well with [Full Queue](https://www.nexusmods.com/survivallog/mods/32). Without it, the queue bar only shows the first 5 steps of a run, and with it you see every step. An order you give during a run still stops the run, with or without Full Queue.
 
-The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The mod's text follows the game's language: English, Chinese, Korean, Japanese, Russian, French or Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## Known issues and limits
 
@@ -46,7 +46,7 @@ Delete `LootAllPreDisaster.dll` from the `BepInEx\plugins` folder. For a clean s
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for `===== Loot All Pre-Disaster 0.2.9 started`. The same lines are in `BepInEx\loot-all-pre-disaster.log`, which survives restarts, along with one line per click and one per run end.
+Check `BepInEx\LogOutput.log` for `===== Loot All Pre-Disaster 0.2.10 started`. The same lines are in `BepInEx\loot-all-pre-disaster.log`, which survives restarts, along with one line per click and one per run end.
 
 If the Mods menu has no **Loot this store** entry, make sure Exiled's Toolkit 0.38.0 or newer is installed and that the disaster has not happened yet.
 
